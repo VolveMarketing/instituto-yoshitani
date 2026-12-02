@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instituto Yoshitani — Wireframe</title>
+<style>
+:root{--primary:#6b6b6b;--background:#fafafa;--surface:#fff;--strong:#f0f0f0;--border:#9a9a9a;--text:#333;--accent:#ff5a36;--placeholder:#cfcfcf;--sm:8px;--md:16px;--lg:32px;--radius:3px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--text);font:1rem/1.6 'Helvetica Neue',Arial,sans-serif}
+h1,h2,h3,p{margin:0 0 var(--md);overflow-wrap:anywhere}
+h1{font-size:clamp(2.5rem,6vw,4rem);line-height:1.05}
+h2{font-size:clamp(1.65rem,4vw,2.25rem);line-height:1.15}
+h3{line-height:1.25}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #333;outline-offset:4px}
+.skip{position:absolute;left:16px;top:-100px;z-index:2;background:white;padding:8px}
+.skip:focus{top:8px}
+.wrap{width:min(1120px,100%);margin:auto;padding-inline:var(--md)}
+header,footer{background:var(--surface);border-block:1px solid var(--border)}
+.bar{display:flex;gap:var(--md);align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:var(--md)}
+.brand{font-weight:700}
+nav{display:flex;gap:var(--md);align-items:center;flex-wrap:wrap}
+nav a[aria-current=page]{font-weight:700;text-decoration-thickness:2px}
+.menu-toggle{display:none}
+.button,button{display:inline-block;border:1px solid transparent;border-radius:var(--radius);padding:var(--md);background:var(--primary);color:#fff;font:inherit;font-weight:700;text-decoration:none;line-height:1.3;cursor:pointer}
+.button:hover,button:hover{background:#525252}
+.button:active,button:active{box-shadow:inset 0 0 0 2px currentColor}
+.accent{background:var(--accent);color:#000}
+.accent:hover{background:#ff765b;color:#000}
+section{padding-block:clamp(32px,7vw,76px);border-bottom:1px solid var(--border)}
+.strong{background:var(--strong)}
+.band{background:#e5e5e5}
+.grid{display:grid;gap:var(--lg);align-items:center}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.card{background:var(--surface);color:#000;border:1px solid var(--border);border-radius:4px;padding:24px}
+.card .media{margin-bottom:16px;min-height:140px}
+.center{text-align:center}
+.after{margin-top:var(--lg)}
+.media,.home-hero{background-color:var(--strong);background-image:linear-gradient(to top right,transparent calc(50% - 1px),var(--placeholder) 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),var(--placeholder) 50%,transparent calc(50% + 1px))}
+.media{display:grid;place-items:center;min-height:240px;border:1px dashed var(--primary);border-radius:2px;padding:16px;text-align:center}
+.note{display:inline-block;max-width:100%;min-width:0;overflow-wrap:anywhere;padding:6px 9px;background:var(--surface);border:1px solid var(--border);font:600 .75rem/1.45 'Courier New',monospace;letter-spacing:.06em;color:var(--text)}
+.home-hero{background-size:100% 100%;background-repeat:no-repeat}
+.home-hero .copy{background:var(--background);padding:var(--lg);border:1px solid var(--border)}
+.home-hero .note{margin-top:var(--md)}
+.fronts-hero .copy{max-width:720px;margin:0 auto}
+.front-gallery .media{min-height:175px}
+.narrow{max-width:760px;margin-inline:auto}
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--md)}
+.logos .media{min-height:90px}
+label{display:block;font-weight:700;margin-block:12px 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--primary);border-radius:2px;background:var(--surface);color:var(--text);font:inherit}
+textarea{min-height:130px;resize:vertical}
+.field-error{display:block;color:#8b2520;font-weight:700}
+[aria-invalid=true]{border:2px solid #8b2520}
+.status{margin-top:16px;font-weight:700}
+.contact-map{position:relative;min-height:160px;display:grid;place-items:center;padding:var(--md);text-align:center;border:1px solid var(--border);background:repeating-linear-gradient(0deg,transparent 0 28px,#d2d2d2 28px 32px),repeating-linear-gradient(90deg,#f0f0f0 0 42px,#d2d2d2 42px 46px)}
+.faq details{padding:var(--md);border:1px solid var(--border);background:var(--surface);margin-bottom:var(--sm)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq details p{margin:var(--sm) 0 0}
+.carousel{max-width:900px;margin-inline:auto}
+.carousel .media{min-height:clamp(170px,36vw,390px)}
+.carousel figure{margin:0}
+.carousel figcaption{margin-top:var(--sm);font-weight:700}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:var(--md);flex-wrap:wrap;margin-top:var(--md)}
+.carousel-controls button{padding:10px 14px}
+footer .footer-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:var(--lg);padding-block:var(--lg)}
+footer .media{min-height:72px;max-width:220px;margin-bottom:var(--md)}
+footer h2{font-size:1.15rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li+li{margin-top:var(--sm)}
+.footer-cta{border-top:1px solid var(--border);background:var(--strong)}
+.footer-cta h2,.footer-cta p{margin-bottom:0}
+@media(max-width:767px){
+  h1{font-size:clamp(2rem,8vw,2.75rem)}
+  .two,.three,footer .footer-grid{grid-template-columns:minmax(0,1fr)}
+  .grid,footer .footer-grid{gap:var(--md)}
+  .copy{order:-1}
+  .home-hero .copy,.card{padding:var(--md)}
+  .home-hero .grid{gap:0}
+  .home-hero .grid > div:empty{min-height:96px}
+  .media{min-height:170px}
+  .menu-toggle{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px}
+  header .bar{flex-wrap:wrap;column-gap:8px}
+  header .brand{flex:1;min-width:0;overflow-wrap:anywhere}
+  header nav{display:none;width:100%;gap:var(--sm);border-top:1px solid var(--border);padding-top:var(--sm)}
+  header nav[data-open=true]{display:grid}
+  header nav a{display:flex;align-items:center;min-height:44px;padding:8px 12px}
+  .carousel-controls button,.faq summary{min-height:44px}
+  .faq summary{align-content:center}
+  .footer-cta .button{width:100%;text-align:center}
+}
+</style>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">Instituto Yoshitani</a>
+    <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav id="site-nav" aria-label="Menu principal">
+      <a href="#inicio">Início</a><a href="#quem-somos">Quem somos</a>
+      <a href="#nossa-atuacao">Nossa atuação</a><a href="#acoes">Ações realizadas</a>
+      <a class="button" href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1"></main>
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#inicio">
+        <span class="media"><span class="note">Sugestão de mídia · Logo do Instituto Yoshitani</span></span>
+      </a>
+      <p>O Instituto Yoshitani realiza visitas a lares de idosos, atividades de convivência com crianças e ações pontuais de apoio.</p>
+      <p><strong>CNPJ</strong> · A confirmar</p>
+    </div>
+    <div>
+      <h2>Links úteis</h2>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#nossa-atuacao">Nossa atuação</a></li>
+        <li><a href="#acoes">Ações realizadas</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#privacidade">Política de privacidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contatos</h2>
+      <ul>
+        <li><strong>Telefone</strong> · A confirmar</li>
+        <li><strong>E-mail</strong> · A confirmar</li>
+        <li><strong>Redes sociais</strong> · Perfis a confirmar</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-cta">
+    <div class="wrap bar">
+      <div>
+        <h2>Acompanhe o Instituto nas redes sociais</h2>
+        <p>Veja os registros das visitas e das próximas ações.</p>
+      </div>
+      <a class="button accent" href="#contato/redes">Conheça nossas redes</a>
+    </div>
+  </div>
+</footer>
+<script>
+const actions = [{
+  id: 'musica-e-convivencia',
+  title: 'Música e convivência em lares de idosos',
+  area: 'Pessoas idosas',
+  story: 'Na reunião, a equipe relatou visitas com música, conversa, dança e café compartilhado. Este registro ilustra como uma dessas atividades pode ser apresentada no site.',
+  media: 'Foto autorizada da atividade musical'
+},{
+  id: 'atividades-com-criancas',
+  title: 'Atividades de convivência com crianças',
+  area: 'Crianças',
+  story: 'A equipe relatou atividades recreativas em instituições que atendem crianças. A publicação de um registro deve seguir as orientações da instituição responsável.',
+  media: 'Detalhe autorizado dos materiais usados na recreação'
+},{
+  id: 'apoio-material',
+  title: 'Apoio material a instituições',
+  area: 'Ações especiais',
+  story: 'Na reunião, a equipe mencionou a doação de fraldas e alimentos conforme as necessidades identificadas nas instituições visitadas.',
+  media: 'Foto autorizada dos itens entregues'
+}, ...[
+  ['cafe-compartilhado','Café compartilhado','Pessoas idosas','A equipe cita o café da tarde como parte de algumas visitas aos lares de idosos.','Registro autorizado da mesa preparada'],
+  ['danca-nas-visitas','Dança durante as visitas','Pessoas idosas','A equipe relata momentos de dança durante as atividades musicais.','Registro autorizado da atividade de dança'],
+  ['rodas-de-conversa','Momentos de conversa','Pessoas idosas','A conversa faz parte das visitas e acompanha atividades como música e café compartilhado.','Registro autorizado de um momento de conversa'],
+  ['brincadeiras','Brincadeiras e convivência','Crianças','Este exemplo apresenta um recorte das atividades recreativas relatadas pela equipe.','Detalhe autorizado dos materiais das brincadeiras'],
+  ['fraldas','Apoio com fraldas','Ações especiais','A equipe cita a entrega de fraldas conforme as necessidades das instituições visitadas.','Foto autorizada dos itens separados'],
+  ['alimentos','Apoio com alimentos','Ações especiais','A equipe cita o apoio com alimentos quando identifica essa necessidade durante o contato com as instituições.','Foto autorizada dos alimentos preparados para entrega']
+].map(([id,title,area,story,media]) => ({id,title,area,story,media}))];
+
+const instagramUrl = 'https://www.instagram.com/';
+const faq = [
+  ['Como minha instituição pode solicitar uma visita?', 'Use o formulário e escolha Informações sobre visitas. Informe o nome da instituição, a cidade e o tipo de atividade que você tem em mente. A equipe pode avaliar a solicitação conforme a agenda.'],
+  ['O que acontece durante uma visita?', 'As atividades são combinadas com a instituição. Nos lares de idosos, por exemplo, a visita pode incluir música, conversa, dança ou um café compartilhado.'],
+  ['A instituição precisa pagar pela visita?', 'As visitas relatadas pela equipe foram realizadas sem custo para as instituições atendidas. Ao conversar sobre uma nova visita, confirme os detalhes com a equipe.'],
+  ['Posso ser voluntário?', 'Use a opção Interesse em colaborar para se apresentar e contar como gostaria de participar. O site ainda não tem inscrições abertas para um programa de voluntariado.'],
+  ['Posso doar alimentos, fraldas ou outros itens?', 'Fale com a equipe antes de separar ou enviar itens. Assim você pode confirmar se há uma necessidade que corresponda ao que pretende oferecer.'],
+  ['Como minha empresa pode propor uma parceria?', 'Selecione Parcerias no formulário e descreva o tipo de apoio que sua empresa gostaria de oferecer.'],
+  ['Onde posso acompanhar as próximas ações?', 'Consulte Ações realizadas para conhecer o histórico. As redes oficiais são o canal previsto para acompanhar novas publicações.']
+];
+
+function contactFaq() {
+  return block('<div class="narrow faq">'+title('Perguntas frequentes')+faq.map(([question, answer]) =>
+    '<details><summary>'+question+'</summary>'+paragraph(answer)+'</details>'
+  ).join('')+'</div>','strong');
+}
+
+const paragraph = value => '<p>' + value + '</p>';
+const title = (value, level = 2) => '<h' + level + '>' + value + '</h' + level + '>';
+const button = (label, route, style = '') => '<a class="button '+style+'" href="#'+route+'">'+label+'</a>';
+const media = suggestion => '<div class="media"><span class="note">Sugestão de mídia · '+suggestion+'</span></div>';
+const block = (inner, style = '') => '<section class="'+style+'"><div class="wrap">'+inner+'</div></section>';
+const grid = (cells, columns = 'two') => '<div class="grid '+columns+'">'+cells.join('')+'</div>';
+const copy = (...items) => '<div class="copy">'+items.join('')+'</div>';
+const logos = '<div class="logos">'+media('Logo da 7Y')+media('Logo da Yoshi Empreendimentos')+'</div>';
+const supporters = 'A 7Y e a Yoshi Empreendimentos ajudam a viabilizar as atividades do Instituto Yoshitani.';
+const history = 'Wagner já apoiava iniciativas sociais quando decidiu dedicar mais tempo a esse trabalho. As primeiras visitas a lares de idosos deram forma à ideia que se tornou o Instituto Yoshitani.';
+const contactText = 'Quer entender como funciona uma visita, conversar sobre uma parceria ou saber mais sobre uma ação? Escreva para a nossa equipe.';
+const fronts = [{
+  name:'Pessoas idosas',
+  text:'Visitas a lares de idosos com música, conversa e tempo para estar junto.',
+  detail:'Uma visita pode incluir música, dança, conversa ou um café compartilhado. Combinamos as atividades com a instituição para respeitar a rotina do local e dar espaço para que cada pessoa participe à sua maneira.',
+  media:'Registro autorizado de uma visita a um lar de idosos'
+},{
+  name:'Crianças',
+  text:'Atividades de convivência e recreação em instituições que atendem crianças.',
+  detail:'A equipe combina a programação com os responsáveis, considerando a rotina do local e as orientações de cada instituição.',
+  media:'Registro autorizado da atividade ou detalhe dos materiais'
+},{
+  name:'Animais e ações especiais',
+  text:'Apoios pontuais, conforme as necessidades de cada iniciativa.',
+  detail:'Também contribuímos pontualmente com iniciativas ligadas ao cuidado com animais e com outras ações sociais. O tipo de apoio varia conforme a necessidade de cada iniciativa.',
+  media:'Registro autorizado de um apoio realizado'
+}];
+
+const projectPhotos = [
+  ['Visitas a lares de idosos','Foto autorizada de uma tarde de música ou conversa'],
+  ['Atividades com crianças','Foto autorizada da recreação ou detalhe dos materiais usados'],
+  ['Ações de apoio','Foto autorizada dos materiais separados para uma entrega']
+];
+
+function projectCarousel() {
+  const slides = projectPhotos.map(([caption, suggestion], index) =>
+    '<figure'+(index ? ' hidden' : '')+'>'+media(suggestion)+'<figcaption>'+caption+'</figcaption></figure>'
+  ).join('');
+  return block('<div class="carousel" aria-labelledby="project-photos-title"><h2 id="project-photos-title">Projetos em imagens</h2>'
+    +'<div id="project-photo-slides">'+slides+'</div>'
+    +'<div class="carousel-controls"><button type="button" data-slide-step="-1" aria-controls="project-photo-slides">Anterior</button>'
+    +'<span role="status" aria-atomic="true">1 de '+projectPhotos.length+'</span>'
+    +'<button type="button" data-slide-step="1" aria-controls="project-photo-slides">Próxima</button></div></div>');
+}
+
+function actionCards(items) {
+  return grid(items.map(action => '<article class="card">'+media(action.media)+title(action.title,3)+paragraph(action.area)+'<a href="#acao/'+action.id+'" aria-label="Ver registro: '+action.title+'">Ver registro</a></article>'),'three');
+}
+
+function intro(heading, text, image) {
+  const content = copy(title(heading,1),paragraph(text));
+  return block(image ? grid([content,media(image)]) : content,'strong');
+}
+
+const frontGalleries = [
+  {
+    title: 'Fotos das visitas a lares de idosos',
+    suggestions: ['Momento de música durante a visita', 'Café compartilhado', 'Conversa ou atividade em grupo']
+  },
+  {
+    title: 'Fotos das atividades com crianças',
+    suggestions: ['Materiais preparados para as brincadeiras', 'Detalhe de uma atividade recreativa', 'Espaço preparado pela equipe']
+  },
+  {
+    title: 'Fotos dos projetos com animais',
+    suggestions: ['Preparação dos itens de apoio', 'Registro autorizado da entrega', 'Animais atendidos em uma ação documentada']
+  }
+];
+
+function frontGallery({title: heading, suggestions}) {
+  return block(title(heading)+grid(suggestions.map(media),'three'),'front-gallery');
+}
+
+function callout(heading, text, label, route) {
+  return block(grid([copy(title(heading),paragraph(text)), '<div>'+button(label,route,'accent')+'</div>']),'band');
+}
+
+const pages = {
+  inicio: () => block(grid([
+    '<div></div>',
+    copy(title('Tudo começa com uma atitude.',1),paragraph('O Instituto Yoshitani nasceu do desejo de retribuir. Hoje, esse desejo ganha forma em visitas a lares de idosos, atividades com crianças e outras ações de apoio.'),button('Conheça nossa atuação','nossa-atuacao','accent'),'<br><span class="note">Sugestão de fundo · imagem ou vídeo autorizado de uma ação real, com a atividade enquadrada à esquerda</span>')
+  ]),'home-hero')
+  + block(grid([copy(title('Empresas que apoiam'),paragraph('O apoio de empresas ajuda a viabilizar as atividades do Instituto Yoshitani.')),logos]),'strong')
+  + block('<div class="center">'+title('Como o Instituto atua')+'</div>'+grid(fronts.map(front=>'<article class="card">'+media(front.media)+title(front.name,3)+paragraph(front.text)+'</article>'),'three')+'<div class="center after">'+button('Conheça as frentes de atuação','nossa-atuacao')+'</div>')
+  + block(grid([media('Registro autorizado das primeiras visitas'),copy(
+    title('O desejo de retribuir'),
+    paragraph(history),
+    paragraph('Nas primeiras visitas, a equipe organizava tardes de música e café, com espaço para conversar, cantar e dançar. À medida que outras instituições conheceram o trabalho, começaram a procurar o Instituto para receber visitas.'),
+    paragraph('Com uma equipe dedicada, essas visitas passaram a acontecer com frequência. O trabalho também ganhou novas frentes, com atividades para crianças e apoios pontuais conforme as necessidades de cada instituição.'),
+    button('Conheça nossa história','quem-somos')
+  )]))
+  + block(title('Veja o que já aconteceu')+paragraph('Confira exemplos de atividades relatadas pela equipe. Registros individuais e datas entram após validação.')+actionCards(actions.slice(0,3))+'<div class="after">'+button('Ver todas as ações','acoes')+'</div>','strong center')
+  + callout('Fale com o Instituto',contactText,'Entre em contato','contato'),
+
+  'quem-somos': () => intro('Conheça o Instituto Yoshitani','Realizamos visitas, atividades de convivência e ações de apoio. Nosso trabalho começou nos lares de idosos e hoje também inclui atividades com crianças e iniciativas pontuais.','Registro autorizado de uma atividade do Instituto')
+  + projectCarousel()
+  + block(grid([media('Registro autorizado das primeiras visitas'),copy(title('O desejo de retribuir'),paragraph(history),paragraph('Com o apoio da 7Y e da Yoshi Empreendimentos, a iniciativa ganhou uma equipe dedicada e passou a realizar visitas recorrentes.'))]))
+  + block(grid([copy(title('Cada visita começa com uma conversa'),paragraph('Antes das visitas aos lares de idosos, nossa equipe conversa com os responsáveis para conhecer a rotina do local e combinar as atividades. Quando surge uma necessidade específica, avaliamos que tipo de apoio podemos oferecer.')),media('Preparação de uma visita ou atividade em andamento')]),'strong')
+  + block(grid([copy(title('Quem faz acontecer'),paragraph('A equipe do Instituto prepara as atividades com as instituições que recebem as visitas.'),paragraph(supporters)), '<div>'+logos+'<p class="note">Sugestão · selo da Casa de Davi, se o uso for confirmado</p></div>']))
+  + callout('Veja como atuamos','Conheça as visitas, as atividades de convivência e as ações de apoio.','Conheça nossa atuação','nossa-atuacao'),
+
+  'nossa-atuacao': () => block(copy(
+    title('Nossa atuação',1),
+    paragraph('Realizamos visitas a lares de idosos, atividades com crianças e ações pontuais de apoio. Conheça como cada frente funciona.'),
+    '<span class="note">Sugestão de fundo · foto ou vídeo autorizado de uma atividade de convivência</span>'
+  ),'home-hero fronts-hero center')
+  + fronts.map((front,index)=>{
+    const content = copy(title(index===0?'Visitas a lares de idosos':index===1?'Atividades com crianças':front.name),paragraph(front.detail));
+    const image = media(front.media);
+    return block(grid(index%2===0?[image,content]:[content,image]),'strong') + frontGallery(frontGalleries[index]);
+  }).join('')
+  + block(grid([
+    copy(title('Veja o que já realizamos'),paragraph('Conheça as atividades relatadas pela equipe.'),button('Ver ações realizadas','acoes')),
+    copy(title('Você representa uma instituição?'),paragraph('Fale com a equipe para entender como funciona uma possível visita.'),button('Conversar com a equipe','contato','accent'))
+  ]),'band'),
+
+  acoes: () => intro('Ações realizadas','Explore exemplos de atividades relatadas pela equipe do Instituto Yoshitani. As fichas abaixo são modelos para validar a navegação.')
+  + block(actionCards(actions)+'<div class="center after"><a class="button accent" href="'+instagramUrl+'" target="_blank" rel="noopener noreferrer">Ver mais no Instagram</a><p>Perfil oficial a confirmar.</p></div>'),
+
+  contato: () => intro('Fale com o Instituto Yoshitani',contactText)
+  + block(grid([`<form id="contact-form" novalidate>
+    <h2>Envie sua mensagem</h2>
+    <label for="name">Seu nome</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><span id="name-error" class="field-error"></span>
+    <label for="email">Seu e-mail</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span id="email-error" class="field-error"></span>
+    <label for="subject">Assunto</label><select id="subject" name="subject" required aria-describedby="subject-error"><option value="">Selecione</option><option>Informações sobre visitas</option><option>Interesse em colaborar</option><option>Parcerias</option><option>Outros</option></select><span id="subject-error" class="field-error"></span>
+    <label for="message">Sua mensagem</label><textarea id="message" name="message" required aria-describedby="message-error"></textarea><span id="message-error" class="field-error"></span>
+    <p><a href="#privacidade">Saiba como o formulário usa seus dados</a></p>
+    <button type="submit">Testar envio</button>
+    <p class="status" role="status"></p>
+  </form>`,'<div class="copy" id="canais-sociais" tabindex="-1">'+title('Outros canais')+`
+    <p class="note">Dados fictícios para o wireframe</p>
+    <p><strong>Endereço</strong><br>Rua Exemplo, 123 · Guarulhos, SP</p>
+    <p><strong>Telefone</strong><br>(11) 0000-0000</p>
+    <p><strong>E-mail</strong><br>contato@yoshitani.example</p>
+    <p><strong>Redes sociais</strong><br>Instagram e Facebook · @instituto.exemplo</p>
+    <h3>Como chegar</h3>
+    <div class="contact-map"><span class="note">Mapa ilustrativo · localização fictícia</span></div>
+  </div>`])) + contactFaq(),
+
+  privacidade: () => intro('Privacidade','Informações sobre o uso de dados neste protótipo.')
+  + block('<div class="narrow">'+title('Formulário de demonstração')+paragraph('Os campos são validados no navegador. O protótipo não envia nem grava o conteúdo digitado.')+title('Site institucional')+paragraph('A versão publicada terá informações sobre os dados coletados, as finalidades, o armazenamento e o canal de contato, conforme a configuração escolhida.')+button('Voltar para contato','contato')+'</div>')
+};
+
+function actionPage(action) {
+  return block(grid([copy(title(action.title,1),paragraph(action.area+' · Exemplo baseado na reunião'),'<a href="#acoes">Voltar para ações realizadas</a>'),media(action.media)]),'strong')
+  + block('<div class="narrow">'+title('O que aconteceu')+paragraph(action.story)+paragraph('Data, instituição e créditos a confirmar para a ficha definitiva.')+'</div>')
+  + block(title('Registros da ação')+media('Galeria com fotos ou vídeos autorizados, quando disponíveis'),'strong')
+  + block(title('Veja também')+actionCards(actions.filter(item=>item.id!==action.id).slice(0,3))+'<div class="after">'+button('Ver todas as ações','acoes')+'</div>');
+}
+
+const pageNames = {inicio:'Início','quem-somos':'Quem somos','nossa-atuacao':'Nossa atuação',acoes:'Ações realizadas',contato:'Contato',privacidade:'Privacidade'};
+const main = document.querySelector('main');
+const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('#site-nav');
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  siteNav.dataset.open = String(open);
+}
+
+menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') === 'false'));
+siteNav.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenuOpen(false);
+  if (link.hash === location.hash) main.focus();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenuOpen(false);
+  menuToggle.focus();
+});
+let renderedRoute;
+function render() {
+  const hash = location.hash.slice(1);
+  if (hash==='conteudo' && renderedRoute) return;
+  const showSocialChannels = hash==='contato/redes';
+  const route = showSocialChannels ? 'contato' : hash==='conteudo' || !hash ? 'inicio' : hash;
+  const action = actions.find(item=>'acao/'+item.id===route);
+  main.innerHTML = action ? actionPage(action) : Object.hasOwn(pages,route) ? pages[route]() :
+    intro('Página não encontrada','Use o menu ou volte à página inicial.')+block(button('Voltar ao início','inicio'));
+  document.title = (action?.title || pageNames[route] || 'Página não encontrada')+' · Instituto Yoshitani';
+  document.querySelectorAll('nav a').forEach(link=>{
+    if(link.hash==='#'+(action?'acoes':route)) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  if (showSocialChannels) {
+    document.getElementById('canais-sociais').focus();
+  } else if (renderedRoute) {
+    main.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+  renderedRoute = route;
+}
+window.addEventListener('hashchange',render);
+main.addEventListener('click', event=>{
+  const control = event.target.closest('button[data-slide-step]');
+  if (!control) return;
+  const carousel = control.closest('.carousel');
+  const slides = Array.from(carousel.querySelectorAll('figure'));
+  const current = slides.findIndex(slide=>!slide.hidden);
+  const next = (current + Number(control.dataset.slideStep) + slides.length) % slides.length;
+  slides[current].hidden = true;
+  slides[next].hidden = false;
+  const caption = slides[next].querySelector('figcaption').textContent;
+  carousel.querySelector('[role="status"]').textContent = (next + 1)+' de '+slides.length+' · '+caption;
+});
+document.querySelector('.skip').addEventListener('click',event=>{
+  event.preventDefault();
+  main.focus();
+});
+main.addEventListener('submit', event=>{
+  const form = event.target;
+  if(form.id!=='contact-form') return;
+  event.preventDefault();
+  const status = form.querySelector('.status');
+  const fields = ['name','email','subject','message'].map(id=>form.elements.namedItem(id));
+  const messages = ['Informe seu nome.','Informe um e-mail válido.','Selecione um assunto.','Escreva sua mensagem.'];
+  const invalidFields = fields.filter((field,index)=>{
+    const invalid = !field.value.trim() || !field.validity.valid;
+    field.setAttribute('aria-invalid',String(invalid));
+    document.getElementById(field.id+'-error').textContent = invalid ? messages[index] : '';
+    return invalid;
+  });
+  if(invalidFields.length) {
+    status.textContent = 'Revise os campos indicados.';
+    invalidFields[0].focus();
+    return;
+  }
+  status.textContent = 'Simulação concluída. Nenhuma mensagem foi enviada.';
+  form.reset();
+});
+render();
+</script>
+</html>
